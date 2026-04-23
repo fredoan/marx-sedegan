@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marx Sedegan – Artiste Chantre Béninois</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A853;
+    --gold-light: #F0C96B;
+    --gold-dark: #9A6F2A;
+    --deep: #0A0A14;
+    --deep2: #12101E;
+    --deep3: #1A1730;
+    --royal: #1E1545;
+    --crimson: #8B1A2E;
+    --white: #FAF6EE;
+    --smoke: #C8BEA8;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--white);
+    font-family: 'Raleway', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── LOADER ── */
+  #loader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--deep);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transition: opacity .7s ease, visibility .7s ease;
+  }
+  #loader.hide { opacity: 0; visibility: hidden; }
+  .loader-cross {
+    width: 60px; height: 60px;
+    position: relative; margin-bottom: 24px;
+    animation: rotateCross 2s linear infinite;
+  }
+  .loader-cross::before, .loader-cross::after {
+    content: '';
+    position: absolute; background: var(--gold);
+    border-radius: 4px;
+  }
+  .loader-cross::before { width: 100%; height: 8px; top: 50%; transform: translateY(-50%); }
+  .loader-cross::after  { width: 8px; height: 100%; left: 50%; transform: translateX(-50%); }
+  @keyframes rotateCross { to { transform: rotate(360deg); } }
+  .loader-text {
+    font-family: 'Cinzel', serif; font-size: .85rem;
+    letter-spacing: .4em; color: var(--gold);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+  /* ── PARTICLES CANVAS ── */
+  #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 18px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(10,10,20,.95), transparent);
+    transition: background .4s;
+  }
+  nav.scrolled { background: rgba(10,10,20,.97); border-bottom: 1px solid rgba(212,168,83,.15); }
+  .nav-logo {
+    font-family: 'Cinzel', serif; font-size: 1.1rem;
+    letter-spacing: .18em; color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); font-weight: 300; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: .78rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--smoke); text-decoration: none;
+    transition: color .3s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width .35s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .nav-toggle span { width: 26px; height: 2px; background: var(--gold); transition: .3s; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(138,26,46,.35) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(30,21,69,.8) 0%, transparent 60%),
+                linear-gradient(135deg, #0A0A14 0%, #12101E 50%, #0d0b1a 100%);
+  }
+  .hero-glow {
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,168,83,.12) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    animation: breathe 4s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.6}
+    50%{transform:translate(-50%,-50%) scale(1.2);opacity:1}
+  }
+  .hero-divider-left, .hero-divider-right {
+    position: absolute; top: 50%; width: 18%;
+    height: 1px; background: linear-gradient(to right, transparent, rgba(212,168,83,.5));
+    transform: translateY(-50%);
+  }
+  .hero-divider-right { right: 5%; background: linear-gradient(to left, transparent, rgba(212,168,83,.5)); left: auto; }
+  .hero-divider-left { left: 5%; }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 20px;
+    max-width: 900px;
+  }
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: .75rem; letter-spacing: .5em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 20px; opacity: 0;
+    animation: fadeUp .8s .3s forwards;
+  }
+  .hero-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(3rem, 10vw, 7.5rem);
+    font-weight: 900; line-height: .95;
+    color: var(--white); opacity: 0;
+    animation: fadeUp .9s .5s forwards;
+    text-shadow: 0 0 80px rgba(212,168,83,.3);
+  }
+  .hero-name .gold { color: var(--gold); }
+  .hero-tagline {
+    font-size: clamp(.9rem, 2vw, 1.15rem);
+    font-weight: 300; letter-spacing: .25em;
+    color: var(--smoke); margin-top: 18px;
+    text-transform: uppercase; opacity: 0;
+    animation: fadeUp .9s .7s forwards;
+  }
+  .hero-ornament {
+    width: 80px; height: 2px; margin: 28px auto;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0; animation: fadeUp .9s .9s forwards;
+  }
+  .hero-cta {
+    display: inline-flex; gap: 16px;
+    flex-wrap: wrap; justify-content: center;
+    opacity: 0; animation: fadeUp .9s 1.1s forwards;
+  }
+  .btn-primary {
+    padding: 14px 38px; font-family: 'Cinzel', serif;
+    font-size: .8rem; letter-spacing: .25em;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
+    background-size: 200% 100%;
+    color: var(--deep); text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background-position .4s, transform .3s, box-shadow .3s;
+    box-shadow: 0 4px 30px rgba(212,168,83,.35);
+  }
+  .btn-primary:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(212,168,83,.5);
+  }
+  .btn-outline {
+    padding: 13px 38px; font-family: 'Cinzel', serif;
+    font-size: .8rem; letter-spacing: .25em;
+    background: transparent;
+    color: var(--gold); text-decoration: none;
+    border: 1px solid rgba(212,168,83,.5); cursor: pointer;
+    transition: border-color .3s, background .3s, transform .3s;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold); background: rgba(212,168,83,.08);
+    transform: translateY(-2px);
+  }
+  .hero-scroll {
+    position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0; animation: fadeUp .9s 1.4s forwards;
+  }
+  .hero-scroll span {
+    font-size: .65rem; letter-spacing: .35em;
+    color: var(--smoke); text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollDown 2s ease-in-out infinite;
+  }
+  @keyframes scrollDown {
+    0%{transform:scaleY(0);transform-origin:top}
+    50%{transform:scaleY(1);transform-origin:top}
+    51%{transform:scaleY(1);transform-origin:bottom}
+    100%{transform:scaleY(0);transform-origin:bottom}
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { position: relative; z-index: 1; }
+  .section-wrap { max-width: 1100px; margin: 0 auto; padding: 100px 5%; }
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-eyebrow {
+    font-family: 'Cinzel', serif; font-size: .7rem;
+    letter-spacing: .5em; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 12px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 600; color: var(--white);
+    line-height: 1.1;
+  }
+  .section-line {
+    width: 60px; height: 2px; margin: 20px auto 0;
+    background: linear-gradient(to right, var(--gold-dark), var(--gold-light));
+  }
+
+  @keyframes fadeUp {
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── ABOUT ── */
+  #about { background: linear-gradient(180deg, var(--deep) 0%, var(--deep2) 100%); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-photo-wrap {
+    position: relative;
+  }
+  .about-photo-frame {
+    position: relative;
+    padding-bottom: 120%;
+    overflow: hidden;
+  }
+  .about-photo-frame img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%) contrast(1.05);
+    transition: transform .8s ease;
+  }
+  .about-photo-frame:hover img { transform: scale(1.04); }
+  .about-photo-frame::before {
+    content: ''; position: absolute;
+    inset: -8px; z-index: -1;
+    background: linear-gradient(135deg, var(--gold-dark), transparent, var(--royal));
+    opacity: .6;
+  }
+  .about-photo-frame::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 40%;
+    background: linear-gradient(to top, var(--deep2), transparent);
+    z-index: 2; pointer-events: none;
+  }
+  .about-badge {
+    position: absolute; bottom: -20px; right: -20px; z-index: 10;
+    width: 100px; height: 100px;
+    background: var(--gold);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 12px;
+  }
+  .about-badge .num {
+    font-family: 'Cinzel', serif; font-size: 1.8rem;
+    font-weight: 900; color: var(--deep); line-height: 1;
+  }
+  .about-badge .lbl {
+    font-size: .6rem; letter-spacing: .12em;
+    color: var(--deep); text-transform: uppercase; text-align: center;
+    margin-top: 4px;
+  }
+  .about-text .about-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem; font-style: italic;
+    color: var(--gold-light); line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .about-text p {
+    font-size: .92rem; line-height: 1.9;
+    color: var(--smoke); margin-bottom: 18px;
+  }
+  .about-stats {
+    display: flex; gap: 32px; margin-top: 36px;
+    flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Cinzel', serif; font-size: 2rem;
+    font-weight: 700; color: var(--gold);
+  }
+  .stat-lbl {
+    font-size: .7rem; letter-spacing: .2em;
+    color: var(--smoke); text-transform: uppercase; margin-top: 4px;
+  }
+
+  /* ── MUSIC ── */
+  #music { background: var(--deep2); }
+  .music-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .music-card {
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(212,168,83,.12);
+    background: rgba(255,255,255,.03);
+    padding: 30px 24px;
+    transition: border-color .4s, transform .4s, box-shadow .4s;
+    cursor: pointer;
+  }
+  .music-card:hover {
+    border-color: rgba(212,168,83,.5);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 50px rgba(212,168,83,.12);
+  }
+  .music-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(212,168,83,.05), transparent);
+    opacity: 0; transition: opacity .4s;
+  }
+  .music-card:hover::before { opacity: 1; }
+  .music-icon {
+    width: 50px; height: 50px;
+    background: rgba(212,168,83,.1);
+    border: 1px solid rgba(212,168,83,.3);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    transition: background .4s;
+  }
+  .music-card:hover .music-icon { background: rgba(212,168,83,.2); }
+  .music-icon svg { width: 22px; height: 22px; fill: var(--gold); }
+  .music-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 600;
+    color: var(--white); margin-bottom: 10px;
+  }
+  .music-card-desc { font-size: .82rem; color: var(--smoke); line-height: 1.7; }
+  .music-card-year {
+    font-family: 'Cinzel', serif; font-size: .7rem;
+    letter-spacing: .2em; color: var(--gold);
+    margin-top: 18px; display: block;
+  }
+
+  /* ── GALLERY ── */
+  #gallery { background: linear-gradient(180deg, var(--deep2) 0%, var(--deep3) 100%); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+  .gallery-item {
+    overflow: hidden; position: relative;
+    background: rgba(212,168,83,.05);
+    border: 1px solid rgba(212,168,83,.1);
+  }
+  .gallery-item:nth-child(1) { grid-column: span 7; grid-row: span 2; }
+  .gallery-item:nth-child(2) { grid-column: span 5; }
+  .gallery-item:nth-child(3) { grid-column: span 5; }
+  .gallery-item:nth-child(4) { grid-column: span 4; }
+  .gallery-item:nth-child(5) { grid-column: span 4; }
+  .gallery-item:nth-child(6) { grid-column: span 4; }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover; min-height: 220px;
+    filter: grayscale(15%) brightness(.9);
+    transition: transform .6s ease, filter .6s ease;
+    display: block;
+  }
+  .gallery-item:hover img {
+    transform: scale(1.07);
+    filter: grayscale(0%) brightness(1);
+  }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,20,.7), transparent);
+    opacity: 0; transition: opacity .4s;
+    display: flex; align-items: flex-end; padding: 18px;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay span {
+    font-family: 'Cinzel', serif; font-size: .7rem;
+    letter-spacing: .3em; color: var(--gold);
+  }
+
+  /* ── TESTIMONY / QUOTE ── */
+  #testimony {
+    background: var(--royal);
+    text-align: center;
+    padding: 100px 5%;
+    position: relative; overflow: hidden;
+  }
+  #testimony::before {
+    content: '❝';
+    font-size: 20rem; line-height: 1;
+    color: rgba(212,168,83,.05);
+    position: absolute; top: -60px; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    pointer-events: none;
+  }
+  .testimony-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-style: italic; font-weight: 300;
+    line-height: 1.7; color: var(--white);
+    max-width: 780px; margin: 0 auto 30px;
+    position: relative; z-index: 1;
+  }
+  .testimony-author {
+    font-family: 'Cinzel', serif; font-size: .75rem;
+    letter-spacing: .4em; color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ── YOUTUBE ── */
+  #videos { background: var(--deep3); }
+  .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .video-card {
+    border: 1px solid rgba(212,168,83,.12);
+    overflow: hidden; position: relative;
+    transition: transform .4s, box-shadow .4s;
+    cursor: pointer;
+  }
+  .video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(0,0,0,.4);
+  }
+  .video-thumb {
+    position: relative; padding-bottom: 56.25%; background: var(--deep2);
+    overflow: hidden;
+  }
+  .video-thumb img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transition: transform .5s;
+  }
+  .video-card:hover .video-thumb img { transform: scale(1.07); }
+  .video-play {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 56px; height: 56px;
+    background: rgba(212,168,83,.9);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .3s, background .3s;
+    z-index: 2;
+  }
+  .video-card:hover .video-play {
+    transform: translate(-50%,-50%) scale(1.1);
+    background: var(--gold);
+  }
+  .video-play svg { width: 22px; height: 22px; fill: var(--deep); margin-left: 4px; }
+  .video-info { padding: 18px 16px; background: rgba(255,255,255,.03); }
+  .video-title { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--white); margin-bottom: 6px; }
+  .video-meta { font-size: .75rem; color: var(--smoke); }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: linear-gradient(180deg, var(--deep3) 0%, var(--deep) 100%);
+  }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
+  .contact-info-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-style: italic;
+    color: var(--gold-light); margin-bottom: 20px;
+  }
+  .contact-info p { font-size: .9rem; color: var(--smoke); line-height: 1.8; margin-bottom: 30px; }
+  .contact-links { display: flex; flex-direction: column; gap: 14px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none; color: var(--smoke);
+    font-size: .88rem; transition: color .3s;
+    padding: 12px 0; border-bottom: 1px solid rgba(212,168,83,.1);
+  }
+  .contact-link:hover { color: var(--gold); }
+  .contact-link-icon {
+    width: 38px; height: 38px;
+    background: rgba(212,168,83,.1);
+    border: 1px solid rgba(212,168,83,.25);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: background .3s;
+  }
+  .contact-link:hover .contact-link-icon { background: rgba(212,168,83,.2); }
+  .contact-link-icon svg { width: 18px; height: 18px; fill: var(--gold); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group label {
+    font-size: .7rem; letter-spacing: .2em;
+    color: var(--gold); text-transform: uppercase;
+  }
+  .form-group input, .form-group textarea {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(212,168,83,.2);
+    color: var(--white); padding: 14px 16px;
+    font-family: 'Raleway', sans-serif;
+    font-size: .88rem; outline: none;
+    resize: none; transition: border-color .3s;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: rgba(212,168,83,.6);
+    background: rgba(255,255,255,.06);
+  }
+  .form-group textarea { min-height: 120px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060610;
+    padding: 40px 5%;
+    display: flex; align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+    border-top: 1px solid rgba(212,168,83,.1);
+  }
+  .footer-logo {
+    font-family: 'Cinzel', serif; font-size: 1rem;
+    letter-spacing: .15em; color: var(--gold);
+  }
+  .footer-copy { font-size: .75rem; color: var(--smoke); opacity: .6; }
+  .footer-socials { display: flex; gap: 14px; }
+  .footer-social {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(212,168,83,.25);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; transition: border-color .3s, background .3s;
+  }
+  .footer-social:hover { border-color: var(--gold); background: rgba(212,168,83,.1); }
+  .footer-social svg { width: 16px; height: 16px; fill: var(--gold); }
+
+  /* ── SCROLL TO TOP ── */
+  #scrollTop {
+    position: fixed; bottom: 28px; right: 28px; z-index: 500;
+    width: 46px; height: 46px;
+    background: var(--gold);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity .4s, transform .4s;
+  }
+  #scrollTop.show { opacity: 1; transform: translateY(0); }
+  #scrollTop svg { width: 18px; height: 18px; fill: var(--deep); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .music-grid { grid-template-columns: 1fr 1fr; }
+    .video-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(n) { grid-column: span 1 !important; grid-row: span 1 !important; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-divider-left, .hero-divider-right { display: none; }
+    .about-badge { right: 0; bottom: -10px; }
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--deep); flex-direction: column; gap: 0; padding: 20px 0; }
+    .nav-links.open { display: flex; }
+    .nav-links li { border-bottom: 1px solid rgba(212,168,83,.08); }
+    .nav-links a { display: block; padding: 14px 5%; }
+    .nav-toggle { display: flex; }
+  }
+  @media (max-width: 560px) {
+    .music-grid { grid-template-columns: 1fr; }
+    .about-stats { gap: 20px; }
+    footer { flex-direction: column; text-align: center; }
+  }
+
+  /* ── GOLDEN LINE SEPARATOR ── */
+  .gold-sep {
+    width: 100%; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dark), var(--gold), var(--gold-dark), transparent);
+    opacity: .4;
+  }
+
+  /* ── ALBUM SECTION ── */
+  #album {
+    background: var(--deep);
+    padding: 0;
+  }
+  .album-hero {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 70vh;
+  }
+  .album-visual {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--crimson), var(--royal));
+  }
+  .album-visual img {
+    width: 100%; height: 100%;
+    object-fit: cover; opacity: .7;
+    mix-blend-mode: luminosity;
+    transition: transform .7s;
+  }
+  .album-visual:hover img { transform: scale(1.05); }
+  .album-visual-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, transparent, var(--deep));
+  }
+  .album-info {
+    display: flex; flex-direction: column;
+    justify-content: center; padding: 80px 60px;
+    background: var(--deep);
+  }
+  .album-label {
+    font-family: 'Cinzel', serif; font-size: .7rem;
+    letter-spacing: .5em; color: var(--gold); margin-bottom: 20px;
+  }
+  .album-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700; color: var(--white);
+    line-height: 1.1; margin-bottom: 20px;
+  }
+  .album-title em { color: var(--gold); font-style: italic; }
+  .album-desc { font-size: .9rem; color: var(--smoke); line-height: 1.9; margin-bottom: 32px; }
+  .track-list { list-style: none; }
+  .track-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 12px 0; border-bottom: 1px solid rgba(212,168,83,.1);
+    transition: color .3s;
+  }
+  .track-item:hover { color: var(--gold); }
+  .track-num {
+    font-family: 'Cinzel', serif; font-size: .75rem;
+    color: var(--gold); width: 24px; text-align: right;
+  }
+  .track-name { font-size: .9rem; color: var(--smoke); transition: color .3s; }
+  .track-item:hover .track-name { color: var(--gold); }
+  .track-dur { font-size: .75rem; color: rgba(200,190,168,.5); margin-left: auto; }
+
+  @media (max-width: 900px) {
+    .album-hero { grid-template-columns: 1fr; }
+    .album-visual { height: 300px; }
+    .album-info { padding: 50px 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-cross"></div>
+  <p class="loader-text">Marx Sedegan</p>
+</div>
+
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#">MARX <span>SEDEGAN</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">À Propos</a></li>
+    <li><a href="#album">Album</a></li>
+    <li><a href="#music">Musique</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#videos">Vidéos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-toggle" id="navToggle">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-divider-left"></div>
+  <div class="hero-divider-right"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Artiste Chantre Béninois ✦</p>
+    <h1 class="hero-name">MARX<br><span class="gold">SEDEGAN</span></h1>
+    <p class="hero-tagline">Chanteur · Compositeur · Adorateur</p>
+    <div class="hero-ornament"></div>
+    <div class="hero-cta">
+      <a href="#music" class="btn-primary">Découvrir la Musique</a>
+      <a href="#contact" class="btn-outline">Réserver</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Défiler</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="about-grid">
+      <div class="about-photo-wrap reveal">
+        <div class="about-photo-frame">
+          <img src="pha.jpg" alt="Marx Sedegan" onerror="this.style.background='linear-gradient(135deg,#1E1545,#8B1A2E)';this.style.minHeight='450px';this.removeAttribute('src')">
+        </div>
+        <div class="about-badge">
+          <span class="num">17K</span>
+          <span class="lbl">Fidèles<br>abonnés</span>
+        </div>
+      </div>
+      <div class="about-text reveal" style="transition-delay:.2s">
+        <div class="section-header" style="text-align:left;margin-bottom:30px">
+          <span class="section-eyebrow">Qui est-il</span>
+          <h2 class="section-title" style="text-align:left">Une Voix<br>au Service de Dieu</h2>
+          <div class="section-line" style="margin:20px 0 0"></div>
+        </div>
+        <p class="about-intro">"La gloire appartient à Dieu seul — ma voix n'est que Son instrument."</p>
+        <p>Marx Sedegan est un artiste chantre, chanteur et compositeur béninois dont la musique transcende les frontières humaines pour toucher directement le cœur des croyants. Né au Bénin, berceau des spiritualités africaines, il a consacré son talent au gospel et à la louange chrétienne.</p>
+        <p>Avec plus de <strong style="color:var(--gold)">841 œuvres</strong> et une communauté de <strong style="color:var(--gold)">17 000 abonnés</strong> sur les réseaux sociaux, Marx Sedegan s'impose comme une référence incontournable de la scène gospel en Afrique de l'Ouest. Ses compositions, profondément enracinées dans la tradition béninoise tout en embrassant la modernité, créent des ponts entre les cultures et les générations.</p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-num">17K+</div>
+            <div class="stat-lbl">Abonnés</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">841</div>
+            <div class="stat-lbl">Créations</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">∞</div>
+            <div class="stat-lbl">Âmes touchées</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-sep"></div>
+
+<!-- ALBUM SECTION -->
+<section id="album">
+  <div class="album-hero">
+    <div class="album-visual">
+      <img src="phb.jpg" alt="Album Adieu Toute la Gloire" onerror="this.style.opacity='0'">
+      <div class="album-visual-overlay"></div>
+    </div>
+    <div class="album-info reveal">
+      <p class="album-label">✦ DERNIER ALBUM ✦</p>
+      <h2 class="album-title">Adieu<br><em>Toute la Gloire</em></h2>
+      <p class="album-desc">Un chef-d'œuvre musical dédié à la gloire divine. Marx Sedegan livre ici l'essence de son message : toute gloire revient à Dieu. Cet album est une prière chantée, un voyage spirituel de l'obscurité à la lumière.</p>
+      <ul class="track-list">
+        <li class="track-item">
+          <span class="track-num">01</span>
+          <span class="track-name">Adieu Toute la Gloire</span>
+          <span class="track-dur">♪</span>
+        </li>
+        <li class="track-item">
+          <span class="track-num">02</span>
+          <span class="track-name">Jésou Nan Lè Blodo</span>
+          <span class="track-dur">♪</span>
+        </li>
+        <li class="track-item">
+          <span class="track-num">03</span>
+          <span class="track-name">Djegbe Haute Tension</span>
+          <span class="track-dur">♪</span>
+        </li>
+        <li class="track-item">
+          <span class="track-num">04</span>
+          <span class="track-name">Jesustologue</span>
+          <span class="track-dur">♪</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="gold-sep"></div>
+
+<!-- MUSIC -->
+<section id="music">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Son Univers Musical</span>
+      <h2 class="section-title">La Musique qui Élève</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="music-grid">
+      <div class="music-card reveal">
+        <div class="music-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+        </div>
+        <h3 class="music-card-title">Gospel Béninois</h3>
+        <p class="music-card-desc">Un gospel profondément ancré dans la culture béninoise, mariant les rythmes traditionnels africains aux harmonies contemporaines pour glorifier Dieu.</p>
+        <span class="music-card-year">✦ GENRE MUSICAL</span>
+      </div>
+      <div class="music-card reveal" style="transition-delay:.15s">
+        <div class="music-icon">
+          <svg viewBox="0 0 24 24"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c4.86-2.34 8-7 8-11.5C20 5.81 16.19 2 11.5 2zm1 14.5h-2v-2h2v2zm0-4h-2c0-3.25 3-3 3-5 0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z"/></svg>
+        </div>
+        <h3 class="music-card-title">Chantre & Adorateur</h3>
+        <p class="music-card-desc">Plus qu'un chanteur, Marx Sedegan est un vrai chantre — un intercesseur musical qui guide les assemblées dans la présence de Dieu.</p>
+        <span class="music-card-year">✦ VOCATION</span>
+      </div>
+      <div class="music-card reveal" style="transition-delay:.3s">
+        <div class="music-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        </div>
+        <h3 class="music-card-title">Compositeur</h3>
+        <p class="music-card-desc">Chaque titre est une œuvre de foi — des paroles puisées dans les Écritures, mises en musique avec le cœur d'un homme de Dieu.</p>
+        <span class="music-card-year">✦ TALENT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONY QUOTE -->
+<section id="testimony">
+  <p class="testimony-quote reveal">
+    "Quand Marx Sedegan chante, ce ne sont pas seulement les oreilles qui entendent — c'est l'âme entière qui est transportée dans la présence du Tout-Puissant."
+  </p>
+  <p class="testimony-author reveal" style="transition-delay:.2s">— Témoignage d'un fidèle admirateur</p>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Galerie</span>
+      <h2 class="section-title">L'Artiste en Images</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="pha.jpg" alt="Marx Sedegan" onerror="this.style.background='linear-gradient(135deg,#1E1545,#8B1A2E)';this.style.height='100%';this.style.minHeight='300px';this.removeAttribute('src')">
+        <div class="gallery-overlay"><span>✦ CONCERT</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:.1s">
+        <img src="phb.jpg" alt="Marx Sedegan" onerror="this.style.background='linear-gradient(135deg,#0A0A14,#1E1545)';this.style.height='100%';this.style.minHeight='200px';this.removeAttribute('src')">
+        <div class="gallery-overlay"><span>✦ STUDIO</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:.2s">
+        <img src="phc.jpg" alt="Marx Sedegan" onerror="this.style.background='linear-gradient(135deg,#3D1A0A,#1E1545)';this.style.height='100%';this.style.minHeight='200px';this.removeAttribute('src')">
+        <div class="gallery-overlay"><span>✦ ADORATION</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:.25s">
+        <img src="phd.jpg" alt="Marx Sedegan" onerror="this.style.background='linear-gradient(135deg,#1E1545,#0A0A14)';this.style.height='100%';this.style.minHeight='200px';this.removeAttribute('src')">
+        <div class="gallery-overlay"><span>✦ SCÈNE</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:.3s">
+        <img src="phe.jpg" alt="Marx Sedegan" onerror="this.style.background='linear-gradient(135deg,#8B1A2E,#1E1545)';this.style.height='100%';this.style.minHeight='200px';this.removeAttribute('src')">
+        <div class="gallery-overlay"><span>✦ PORTRAIT</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:.35s">
+        <img src="phb.jpg" alt="Marx Sedegan" onerror="this.style.background='linear-gradient(135deg,#12101E,#3D1A0A)';this.style.height='100%';this.style.minHeight='200px';this.removeAttribute('src')">
+        <div class="gallery-overlay"><span>✦ BÉNIN</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">YouTube</span>
+      <h2 class="section-title">Regardez & Écoutez</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="video-grid">
+      <a class="video-card reveal" href="https://www.youtube.com/watch?v=HNLRZTH6z-I" target="_blank">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/HNLRZTH6z-I/hqdefault.jpg" alt="Jésou Nan Lè Blodo">
+          <div class="video-play">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-info">
+          <p class="video-title">Jésou Nan Lè Blodo</p>
+          <p class="video-meta">Marx Sedegan Officiel</p>
+        </div>
+      </a>
+      <a class="video-card reveal" style="transition-delay:.15s" href="https://www.youtube.com/watch?v=kHQkP7xkqQQ" target="_blank">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/kHQkP7xkqQQ/hqdefault.jpg" alt="Djegbe Haute Tension">
+          <div class="video-play">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-info">
+          <p class="video-title">Djegbe Haute Tension</p>
+          <p class="video-meta">Marx Sedegan Officiel</p>
+        </div>
+      </a>
+      <a class="video-card reveal" style="transition-delay:.3s" href="https://www.youtube.com/watch?v=VNcipkTlpkU" target="_blank">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/VNcipkTlpkU/hqdefault.jpg" alt="Jesustologue">
+          <div class="video-play">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-info">
+          <p class="video-title">Jesustologue</p>
+          <p class="video-meta">Marx Sedegan Officiel</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="gold-sep"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Connectons-nous</span>
+      <h2 class="section-title">Réserver & Contacter</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="contact-info-title">Pour concerts, événements & collaborations</p>
+        <p>Marx Sedegan est disponible pour des concerts gospel, des croisades évangéliques, des veillées de prières et des événements chrétiens à travers le Bénin et la sous-région ouest-africaine.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:aaron24.aaron@gmail.com">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            aaron24.aaron@gmail.com
+          </a>
+          <a class="contact-link" href="https://www.facebook.com/profile.php?id=100076471376379" target="_blank">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </div>
+            Marx Sedegan Officiel
+          </a>
+          <a class="contact-link" href="https://www.youtube.com/@marxsedeganofficiel5786" target="_blank">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+            </div>
+            Marx Sedegan Officiel — YouTube
+          </a>
+        </div>
+      </div>
+      <div class="contact-form reveal" style="transition-delay:.2s">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Votre Nom</label>
+            <input type="text" placeholder="Jean Dupont">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="votre@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Sujet</label>
+          <input type="text" placeholder="Concert, Collaboration...">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Décrivez votre projet ou demande..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="alert('Message envoyé ! Marx Sedegan vous répondra bientôt. Que Dieu vous bénisse ✦')">Envoyer le Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MARX SEDEGAN</div>
+  <p class="footer-copy">© 2026 Marx Sedegan — Artiste Chantre Béninois. Toute gloire à Dieu.</p>
+  <div class="footer-socials">
+    <a class="footer-social" href="https://www.facebook.com/profile.php?id=100076471376379" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+    </a>
+    <a class="footer-social" href="https://www.youtube.com/@marxsedeganofficiel5786" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+    </a>
+    <a class="footer-social" href="mailto:aaron24.aaron@gmail.com">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+</button>
+
+<script>
+// ── LOADER
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  }, 1400);
+});
+
+// ── PARTICLES
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.r = Math.random() * 1.5 + .3;
+    this.vx = (Math.random() - .5) * .3;
+    this.vy = (Math.random() - .5) * .3;
+    this.alpha = Math.random() * .5 + .1;
+    this.gold = Math.random() > .6;
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = this.gold
+      ? `rgba(212,168,83,${this.alpha})`
+      : `rgba(255,255,255,${this.alpha * .5})`;
+    ctx.fill();
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+function animParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// ── NAV SCROLL
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+});
+
+// ── NAV TOGGLE (mobile)
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// ── REVEAL ON SCROLL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
